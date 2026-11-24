@@ -1,4 +1,4 @@
-import "../css/Categories.css";
+import { Link } from "react-router-dom";
 
 function Categories({ icon, category, details }) {
   return (
@@ -11,7 +11,7 @@ function Categories({ icon, category, details }) {
         </div>
 
         <span className="category-badge">
-          Popular
+          Home type
         </span>
 
       </div>
@@ -24,11 +24,12 @@ function Categories({ icon, category, details }) {
 
       </div>
 
-      <button className="category-btn">
-
-        Explore →
-
-      </button>
+      <Link
+        className="category-btn"
+        to={`/search?propertyType=${encodeURIComponent(category.toLowerCase().replace(/s$/, ""))}`}
+      >
+        Explore homes <span aria-hidden="true">↗</span>
+      </Link>
 
     </article>
   );

@@ -1,4 +1,3 @@
-import React from 'react';
 import Home from './Pages/Home';
 import PropertyDetails from './Pages/PropertyCardDetails';
 import Signup from "./Pages/Signup";
@@ -10,7 +9,7 @@ import Footer from './components/Footer';
 import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Login from './Pages/Login';
-import './App.css';
+import './css/site.css';
 
 
 

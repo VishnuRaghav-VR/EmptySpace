@@ -5,8 +5,6 @@ import { IoCarSport } from "react-icons/io5";
 import { GiGymBag } from "react-icons/gi";
 import { RiArrowDropDownLine } from "react-icons/ri";
 
-import "../css/FilterSidebar.css";
-
 function FilterSidebar({
 
     selectedPropertyType,

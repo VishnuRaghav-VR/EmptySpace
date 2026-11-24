@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import properties from "../Data/properties";
 import { getPropertyById } from "../services/propertyService";
-import "../css/PropertyDetails.css";
 
 function PropertyDetails() {
     const { id } = useParams();
@@ -80,6 +79,8 @@ function PropertyDetails() {
         property.images?.[0] ||
         property.image ||
         "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd";
+    const propertyName = property.name || property.title || "this property";
+    const enquiryLink = `mailto:support@emptyspace.com?subject=${encodeURIComponent(`Property enquiry: ${propertyName}`)}`;
 
 
 
@@ -98,7 +99,7 @@ function PropertyDetails() {
 
                 <img
                     src={imageSrc}
-                    alt={property.name || property.title}
+                    alt={propertyName}
                     loading="lazy"
                 />
 
@@ -106,26 +107,22 @@ function PropertyDetails() {
 
                 {/* Wishlist Floating Button */}
 
-                <button className="hero-wishlist">
+                <span className="hero-wishlist" aria-hidden="true">
                     ♡
-                </button>
+                </span>
 
 
 
 
-                <div className="hero-overlay">
+                <div className="details-hero-content">
 
 
-                    <span className="listing-badge">
-
-                        Featured Property
-
-                    </span>
+                    <span className="listing-badge">Property overview</span>
 
 
 
                     <h1>
-                        {property.name || property.title}
+                        {propertyName}
                     </h1>
 
 
@@ -431,11 +428,9 @@ function PropertyDetails() {
 
 
 
-                        <button className="contact-btn">
-
-                            📞 Contact Seller
-
-                        </button>
+                        <a className="contact-btn" href={enquiryLink}>
+                            Ask about this home <span aria-hidden="true">↗</span>
+                        </a>
 
 
 
@@ -456,29 +451,12 @@ function PropertyDetails() {
                     <div className="agent-card">
 
 
-                        <img
-                            src="https://i.pravatar.cc/150?img=12"
-                            alt="Agent"
-                        />
-
-
-
-                        <h3>
-                            Verified Seller
-                        </h3>
-
-
-
-                        <p>
-                            Trusted Property Consultant
-                        </p>
-
-
-
-
-                        <button>
-                            Chat Now
-                        </button>
+                        <div className="agent-avatar" aria-hidden="true">ES</div>
+                        <h3>Need a little help?</h3>
+                        <p>Our team can help with questions about this listing.</p>
+                        <a className="agent-contact" href={enquiryLink}>
+                            Contact EmptySpace
+                        </a>
 
 
 

@@ -1,6 +1,5 @@
 import Propertycard from "../components/PropertyCard";
 import properties from "../Data/properties";
-import "../css/RentPage.css";
 import { NavLink } from "react-router-dom";
 
 function Rent_Page() {
@@ -13,7 +12,7 @@ function Rent_Page() {
 
     return (
 
-        <>
+        <main className="rent-page">
 
             <section className="rent-hero">
 
@@ -21,7 +20,7 @@ function Rent_Page() {
 
                     <span className="rent-badge">
 
-                        Verified Rental Homes
+                        Homes for rent
 
                     </span>
 
@@ -101,7 +100,7 @@ function Rent_Page() {
 
             </div>
 
-        </>
+        </main>
 
     );
 

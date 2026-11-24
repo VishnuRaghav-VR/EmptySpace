@@ -5,7 +5,7 @@ import categoriess from "../Data/categories";
 import { NavLink } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { getAllProperties } from "../services/propertyService";
-import "../css/Home.css";
+import sampleProperties from "../Data/properties";
 
 function Home() {
 
@@ -21,11 +21,16 @@ function Home() {
 
             const data = await getAllProperties();
 
+            if (!Array.isArray(data)) {
+                throw new TypeError("Expected the properties API to return a list.");
+            }
+
             setProperties(data);
 
         } catch (error) {
 
             console.error("Error fetching properties:", error);
+            setProperties(sampleProperties);
 
         }
 
@@ -58,7 +63,7 @@ function Home() {
 
                 <div className="cardss">
 
-                    {properties.map((item) => (
+                    {properties.length ? properties.map((item) => (
 
                         <Propertycard
                             key={item._id || item.id}
@@ -73,20 +78,19 @@ function Home() {
                             area={item.area}
                         />
 
-                    ))}
+                    )) : (
+                        <div className="empty-properties">
+                            <h2>No featured properties yet</h2>
+                            <p>Check back soon as new homes are added.</p>
+                        </div>
+                    )}
 
                 </div>
 
                 <div className="more-btn">
 
-                    <NavLink to="/search">
-
-                        <button>
-
-                            View All Properties
-
-                        </button>
-
+                    <NavLink className="more-properties" to="/search">
+                        Explore all listings <span aria-hidden="true">↗</span>
                     </NavLink>
 
                 </div>

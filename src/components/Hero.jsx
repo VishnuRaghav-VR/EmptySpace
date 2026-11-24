@@ -1,14 +1,13 @@
-import "../css/Hero.css";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import Cities from "../Data/Cities";
-import TextChanger from "./ChangeText";
 
 function Hero() {
 
     const [text, setText] = useState("");
     const [filteredCities, setFilteredCities] = useState([]);
+    const navigate = useNavigate();
 
     const handleChange = (e) => {
 
@@ -41,6 +40,12 @@ function Hero() {
 
     };
 
+    const handleSearch = (event) => {
+        event.preventDefault();
+        const query = text.trim() ? `?city=${encodeURIComponent(text.trim())}` : "";
+        navigate(`/search${query}`);
+    };
+
     return (
 
         <section className="hero">
@@ -50,139 +55,82 @@ function Hero() {
             <div className="hero-content">
 
                 <div className="hero-top">
-
-                    <TextChanger />
-
                     <span className="hero-badge">
-                        🏡 India's Smart Property Platform
+                        <span className="hero-badge-dot" />
+                        A better way to find your place
                     </span>
 
                     <h1>
-                        Find Your Perfect
-                        <span> Dream Home </span>
-                        Today
+                        Find a place
+                        <br />
+                        <span>to belong.</span>
                     </h1>
 
                     <p>
-
-                        Buy, Rent and Explore verified properties across India's
-                        top cities with a modern and hassle-free experience.
-
+                        Thoughtfully selected homes, honest details, and a
+                        simpler journey from first search to front door.
                     </p>
 
                 </div>
 
                 <div className="search-card">
 
-                    <div className="search-box">
-
+                    <form className="search-box" onSubmit={handleSearch}>
                         <input
-
                             type="text"
-
-                            placeholder="Search City, Locality or Property..."
-
+                            aria-label="Search by city or locality"
+                            placeholder="Try a city or neighbourhood"
                             value={text}
-
                             onChange={handleChange}
-
                         />
-
-                        <Link to={`/search?city=${text}`}>
-
-                            <button className="search-btn">
-
-                                Search
-
-                            </button>
-
-                        </Link>
-
-                    </div>
+                        <button className="search-btn" type="submit">
+                            Explore homes <span aria-hidden="true">↗</span>
+                        </button>
+                    </form>
 
                     {
-
                         text &&
                         filteredCities.length > 0 &&
 
                         <div className="suggestions">
-
                             {
-
                                 filteredCities.map((city) => (
-
-                                    <p
-
+                                    <button
+                                        type="button"
                                         key={city}
-
                                         onClick={() => selectCity(city)}
-
                                     >
-
-                                        📍 {city}
-
-                                    </p>
-
+                                        <span aria-hidden="true">↳</span> {city}
+                                    </button>
                                 ))
-
                             }
-
                         </div>
-
                     }
 
-                    <div className="hero-buttons">
-
-                        <Link to={`/search?city=${text}&type=Sale`}>
-
-                            <button className="buy-btn">
-
-                                Buy Property
-
+                    <div className="search-footnote">
+                        <span>Popular:</span>
+                        {["Mumbai", "Delhi", "Bengaluru"].map((city) => (
+                            <button type="button" key={city} onClick={() => setText(city)}>
+                                {city}
                             </button>
-
-                        </Link>
-
-                        <Link to={`/search?city=${text}&type=Rent`}>
-
-                            <button className="rent-btn">
-
-                                Rent Property
-
-                            </button>
-
-                        </Link>
-
+                        ))}
                     </div>
 
                 </div>
 
                 <div className="hero-stats">
-
                     <div className="stat-box">
-
-                        <h2>20K+</h2>
-
-                        <span>Properties</span>
-
+                        <strong>Curated</strong>
+                        <span>homes worth your time</span>
                     </div>
-
                     <div className="stat-box">
-
-                        <h2>500+</h2>
-
-                        <span>Cities</span>
-
+                        <strong>Local</strong>
+                        <span>insight for every move</span>
                     </div>
-
                     <div className="stat-box">
-
-                        <h2>10K+</h2>
-
-                        <span>Happy Clients</span>
-
+                        <strong>Human</strong>
+                        <span>support at every step</span>
                     </div>
-
                 </div>
 
             </div>

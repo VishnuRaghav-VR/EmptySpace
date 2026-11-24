@@ -1,6 +1,5 @@
 import Propertycard from "../components/PropertyCard";
 import properties from "../Data/properties";
-import "../css/BuyPage.css";
 import { NavLink } from "react-router-dom";
 
 function Buy_Page() {
@@ -11,7 +10,7 @@ function Buy_Page() {
 
     return (
 
-        <div className="buy-page">
+        <main className="buy-page">
 
             <div className="to-back">
 
@@ -99,7 +98,7 @@ function Buy_Page() {
 
             </div>
 
-        </div>
+        </main>
 
     );
 

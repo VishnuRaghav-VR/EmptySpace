@@ -1,10 +1,15 @@
 import { loginUser } from "../services/authService";
 import { useAuth } from "../context/authContextValue";
-import "../css/Login.css";
 import { useForm } from "react-hook-form";
+import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 function Login() {
   const { login } = useAuth();
+  const navigate = useNavigate();
+  const [formError, setFormError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const {
     register,
@@ -13,44 +18,55 @@ function Login() {
   } = useForm();
 
   const onSubmit = async (data) => {
+    setFormError("");
+    setIsSubmitting(true);
+
     try {
       const response = await loginUser(data);
-
-      console.log(response);
 
       localStorage.setItem("token", response.access_token);
 
       login({
         email: data.email,
       });
+      navigate("/", { replace: true });
     } catch (error) {
-      console.log(error);
+      console.error("Login failed:", error);
+      setFormError("We couldn't sign you in. Check your details and try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
   return (
-    <div className="login-container">
-      <div className="overlay"></div>
+    <main className="auth-page">
+      <section className="auth-story">
+        <span className="auth-kicker">A little closer to home</span>
+        <h1>Good spaces.<br /><em>Good beginnings.</em></h1>
+        <p>Find a home that feels right, with a calmer and clearer way to search.</p>
+        <div className="auth-story-note"><span>01</span> Thoughtful homes, chosen for real life</div>
+      </section>
 
-      <div className="login-card-container">
-        <form className="login-card" onSubmit={handleSubmit(onSubmit)}>
-          <h2>Welcome Back 👋</h2>
-          <p className="subtitle">Login to continue</p>
+      <div className="auth-form-wrap">
+        <form className="auth-card" onSubmit={handleSubmit(onSubmit)}>
+          <span className="form-eyebrow">Welcome back</span>
+          <h2>Sign in to EmptySpace</h2>
+          <p className="auth-subtitle">Pick up where your next chapter begins.</p>
 
-          <label>
-            Email
+          <label className="form-field">
+            <span>Email address</span>
             <input
               type="email"
-              placeholder="Enter your email"
+              placeholder="you@example.com"
               {...register("email", { required: true })}
             />
           </label>
 
           {errors.email && (
-            <span className="error">Email is required</span>
+            <span className="form-error">Please enter your email address.</span>
           )}
 
-          <label>
-            Password
+          <label className="form-field">
+            <span>Password</span>
             <input
               type="password"
               placeholder="Enter your password"
@@ -59,52 +75,19 @@ function Login() {
           </label>
 
           {errors.password && (
-            <span className="error">Password is required</span>
+            <span className="form-error">Please enter your password.</span>
           )}
 
-          <div className="remember-me">
-            <div>
-              <input type="checkbox" id="remember" />
-              <label htmlFor="remember">Remember me</label>
-            </div>
-
-            <a href="#">Forgot Password?</a>
-          </div>
-
-          <button className="btn" type="submit">
-            Login
+          {formError && <p className="form-error" role="alert">{formError}</p>}
+          <button className="auth-submit" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Signing in..." : "Sign in"} <span aria-hidden="true">↗</span>
           </button>
-
-          <div className="divider">
-            <span>OR</span>
-          </div>
-
-          <div className="google">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Google_%22G%22_Logo.svg/1200px-Google_%22G%22_Logo.svg.png"
-              alt="Google"
-            />
-            <span>Continue with Google</span>
-          </div>
-
-          <div className="signup">
-            Don't have an account?
-            <a href="#"> Sign Up</a>
-          </div>
+          <p className="auth-switch">
+            New to EmptySpace? <Link to="/signup">Create an account</Link>
+          </p>
         </form>
       </div>
-
-      <div className="For-background">
-        <div className="content">
-          <h1>Empty Space</h1>
-
-          <p>
-            Find your dream property with ease. Buy, Rent and Explore thousands
-            of verified homes with a modern real estate experience.
-          </p>
-        </div>
-      </div>
-    </div>
+    </main>
   );
 }
 

@@ -1,7 +1,5 @@
-import "../css/Navbar.css";
 import { NavLink } from "react-router-dom";
 import { useState } from "react";
-import logo from "../assets/Logo.png";
 
 function Navbar({ darkMode, setDarkMode }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -13,25 +11,22 @@ function Navbar({ darkMode, setDarkMode }) {
   return (
     <>
       <header className="navbar">
-
         <div className="nav-container">
-
-          {/* Mobile Menu Button */}
           <button
             className="menu-btn"
-            onClick={() => setMenuOpen(true)}
+            type="button"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
           >
-            ☰
+            <span />
+            <span />
           </button>
-
-          {/* Logo */}
           <NavLink to="/" className="logo-box">
-            <img src={logo} alt="EmptySpace Logo" className="logo" />
+            <span className="brand-mark" aria-hidden="true">E</span>
+            <span className="brand-wordmark">EmptySpace</span>
           </NavLink>
-
-          {/* Desktop Navigation */}
           <nav className="desktop-nav">
-
             <NavLink to="/" className="nav-link">
               Home
             </NavLink>
@@ -47,65 +42,50 @@ function Navbar({ darkMode, setDarkMode }) {
             <NavLink to="/search" className="nav-link">
               Properties
             </NavLink>
-
           </nav>
-
-          {/* Right Side */}
           <div className="nav-actions">
-
-            {/* Dark Mode Button (Future) */}
             <button
               className="theme-btn"
+              type="button"
+              aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
               onClick={() => setDarkMode(!darkMode)}
             >
-              {
-                darkMode ? "☀️" : "🌙"
-              }
+              {darkMode ? "☀" : "◐"}
             </button>
-
-            <NavLink to="/login">
-              <button className="login-btn">
-                Login
-              </button>
-
+            <NavLink to="/login" className="login-btn">
+              Sign in
             </NavLink>
-
+            <NavLink to="/signup" className="nav-signup">
+              Join us <span aria-hidden="true">↗</span>
+            </NavLink>
           </div>
-
         </div>
-
       </header>
-
-      {/* Overlay */}
-
       <div
-        className={menuOpen ? "overlay active" : "overlay"}
+        className={menuOpen ? "nav-overlay active" : "nav-overlay"}
+        aria-hidden={!menuOpen}
         onClick={closeMenu}
       ></div>
-
-      {/* Sidebar */}
-
-      <aside className={menuOpen ? "mobile-menu active" : "mobile-menu"}>
-
+      <aside
+        className={menuOpen ? "mobile-menu active" : "mobile-menu"}
+        aria-hidden={!menuOpen}
+      >
         <div className="mobile-top">
-
-          <img
-            src={logo}
-            alt="logo"
-            className="mobile-logo"
-          />
+          <NavLink to="/" className="mobile-brand" onClick={closeMenu}>
+            <span className="brand-mark" aria-hidden="true">E</span>
+            <span className="brand-wordmark">EmptySpace</span>
+          </NavLink>
 
           <button
             className="close-btn"
+            type="button"
+            aria-label="Close navigation"
             onClick={closeMenu}
           >
-            ✕
+            ×
           </button>
-
         </div>
-
         <nav className="mobile-nav">
-
           <NavLink
             to="/"
             className="mobile-link"
@@ -137,17 +117,15 @@ function Navbar({ darkMode, setDarkMode }) {
           >
             Properties
           </NavLink>
-
         </nav>
-
         <div className="mobile-bottom">
-
-          <button className="mobile-login">
-            Login
-          </button>
-
+          <NavLink className="mobile-login" to="/login" onClick={closeMenu}>
+            Sign in
+          </NavLink>
+          <NavLink className="mobile-signup" to="/signup" onClick={closeMenu}>
+            Create an account
+          </NavLink>
         </div>
-
       </aside>
     </>
   );
