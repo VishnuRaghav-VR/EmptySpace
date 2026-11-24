@@ -1,0 +1,228 @@
+/* ==========================================
+            ROOT VARIABLES
+========================================== */
+
+:root{
+
+  /* Background Colors */
+  --bg:#F8FAFC;
+  --bg-secondary:#EEF7F1;
+  --surface:#FFFFFF;
+
+
+  /* Text Colors */
+  --text:#111827;
+  --text2:#ffffff;
+  --text-light:#6B7280;
+
+
+  /* Brand Colors */
+  --primary:#16A34A;
+  --primary-dark:#15803D;
+  --primary-light:#DCFCE7;
+  
+
+  /* Status Colors */
+  --success:#22C55E;
+  --warning:#F59E0B;
+  --danger:#EF4444;
+
+
+  /* Border */
+  --border:#E5E7EB;
+
+
+  /* Radius */
+  --radius-sm:10px;
+  --radius-md:16px;
+  --radius-lg:24px;
+
+
+  /* Shadows */
+  --shadow-sm:0 2px 8px rgba(0,0,0,.06);
+  --shadow-md:0 10px 30px rgba(0,0,0,.08);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.12);
+
+
+  /* Animation */
+  --transition:.35s ease;
+
+}
+
+
+
+/* ==========================================
+            DARK MODE VARIABLES
+========================================== */
+
+.dark{
+
+  --bg:#08120D;
+  --bg-secondary:#0F1C15;
+  --surface:#101A15;
+
+
+  --text:#F9FAFB;
+  --text-light:#A5B4B1;
+
+
+  --border:#1F3128;
+
+
+  --primary:#22C55E;
+  --primary-dark:#16A34A;
+  --primary-light:#163B25;
+
+
+  --shadow-sm:0 2px 10px rgba(0,0,0,.3);
+  --shadow-md:0 10px 30px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.5);
+
+}
+
+
+
+/* ==========================================
+            GLOBAL RESET
+========================================== */
+
+
+*{
+
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Outfit",sans-serif;
+
+}
+
+
+
+html{
+
+  scroll-behavior:smooth;
+
+}
+
+
+
+body{
+
+  background:var(--bg);
+  color:var(--text);
+
+  line-height:1.6;
+
+  overflow-x:hidden;
+
+  min-height:100vh;
+
+  transition:var(--transition);
+
+}
+
+
+
+#root{
+
+  min-height:100vh;
+
+}
+
+
+
+/* ==========================================
+            TEXT SELECTION
+========================================== */
+
+
+::selection{
+
+  background:var(--primary);
+  color:white;
+
+}
+
+
+
+/* ==========================================
+            IMAGE
+========================================== */
+
+
+img{
+
+  display:block;
+  max-width:100%;
+  height:auto;
+
+}
+
+
+
+
+
+/* ==========================================
+            BUTTON
+========================================== */
+
+
+button{
+
+  font-family:inherit;
+
+  cursor:pointer;
+
+  transition:var(--transition);
+
+}
+
+
+
+/* ==========================================
+            COMMON CONTAINER
+========================================== */
+
+
+.container{
+
+  width:min(1400px,92%);
+
+  margin:auto;
+
+}
+
+
+
+/* ==========================================
+            SECTION
+========================================== */
+
+
+.section{
+
+  padding:90px 0;
+
+}
+
+
+
+.section-title{
+
+  font-size:42px;
+
+  font-weight:700;
+
+  margin-bottom:18px;
+
+}
+
+
+
+.section-subtitle{
+
+  color:var(--text-light);
+
+  font-size:18px;
+
+}

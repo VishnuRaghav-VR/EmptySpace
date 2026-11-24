@@ -1,0 +1,555 @@
+/* ==========================================
+            PROPERTY CARD GRID
+========================================== */
+
+.cardss,
+.searchcard{
+    width:min(1400px, 100%);
+    margin:0 auto 40px;
+    display:grid;
+    gap:24px;
+    align-items:stretch;
+}
+
+.cardss{
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.searchcard{
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* ==========================================
+            PROPERTY CARD
+========================================== */
+
+.property-card{
+    width:100%;
+    max-width:100%;
+    min-height:100%;
+    display:flex;
+    flex-direction:column;
+    background:var(--surface);
+    border-radius:22px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow-sm);
+    transition:.45s ease;
+    cursor:pointer;
+    position:relative;
+}
+
+.property-card:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:
+    0 30px 60px rgba(0,0,0,.15);
+
+}
+
+/* ==========================================
+            IMAGE
+========================================== */
+
+.property-image{
+    position:relative;
+    width:100%;
+    aspect-ratio:16 / 10;
+    min-height:220px;
+    overflow:hidden;
+}
+
+.property-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    transition:.6s;
+}
+
+.property-card:hover .property-image img{
+    transform:scale(1.04);
+}
+
+/* ==========================================
+            IMAGE OVERLAY
+========================================== */
+
+.property-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+
+        to top,
+
+        rgba(0,0,0,.45),
+
+        transparent,
+
+        transparent
+
+    );
+
+}
+
+/* ==========================================
+            FEATURED
+========================================== */
+
+.featured-tag{
+
+    position:absolute;
+
+    top:12px;
+
+    left:12px;
+
+    background:linear-gradient(
+
+        135deg,
+
+        var(--primary),
+
+        #22C55E
+
+    );
+
+    color:#fff;
+
+    padding:6px 12px;
+
+    border-radius:50px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    letter-spacing:.4px;
+
+}
+
+/* ==========================================
+            TYPE
+========================================== */
+
+.property-type{
+
+    position:absolute;
+
+    bottom:12px;
+
+    left:12px;
+
+    padding:6px 12px;
+
+    border-radius:40px;
+
+    background:rgba(255,255,255,.18);
+
+    color:#fff;
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+/* ==========================================
+            WISHLIST
+========================================== */
+
+.wishlist-btn{
+    position:absolute;
+    top:10px;
+    right:10px;
+    width:36px;
+    height:36px;
+    border:none;
+    border-radius:50%;
+    background:color-mix(in srgb, var(--surface) 90%, white 10%);
+    color:#ef4444;
+    font-size:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,.12);
+    transition:.25s ease;
+}
+
+.wishlist-btn:hover{
+    transform:scale(1.06);
+    background:var(--surface);
+}
+
+/* ==========================================
+            BODY
+========================================== */
+
+.property-body{
+    padding:16px 16px 18px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+}
+
+.property-body h3{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--text);
+
+    margin-bottom:6px;
+
+    line-height:1.35;
+
+}
+
+.property-location{
+
+    color:var(--text-light);
+
+    margin-bottom:12px;
+
+    font-size:13px;
+
+}
+
+/* ==========================================
+            PRICE
+========================================== */
+
+.property-price-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:12px;
+
+}
+
+.property-price{
+
+    color:var(--primary);
+
+    font-size:20px;
+
+    font-weight:800;
+
+}
+
+.verified{
+
+    padding:7px 12px;
+
+    border-radius:40px;
+
+    background:var(--primary-light);
+
+    color:var(--primary-dark);
+
+    font-size:13px;
+
+    font-weight:700;
+
+}
+
+/* ==========================================
+            PROPERTY INFO
+========================================== */
+
+.property-info{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-bottom:14px;
+}
+
+.property-info div{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+    min-height:62px;
+    border-radius:12px;
+    background:var(--bg-secondary);
+    border:1px solid var(--border);
+    transition:var(--transition);
+}
+
+.property-info div:hover{
+
+    background:var(--primary-light);
+
+    transform:translateY(-4px);
+
+}
+
+.property-info span{
+
+    font-size:16px;
+
+}
+
+.property-info p{
+
+    font-size:12px;
+
+    font-weight:700;
+
+    color:var(--text);
+
+}
+
+/* ==========================================
+            DETAILS BUTTON
+========================================== */
+
+.details-btn{
+    margin-top:auto;
+    height:42px;
+    border-radius:12px;
+    font-size:13px;
+
+    width:100%;
+
+    height:44px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        #22C55E
+    );
+
+    color:#fff;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    letter-spacing:.4px;
+
+    transition:var(--transition);
+
+    box-shadow:
+    0 16px 35px rgba(22,163,74,.22);
+
+}
+
+.details-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 24px 45px rgba(22,163,74,.34);
+
+}
+
+/* ==========================================
+            FOCUS
+========================================== */
+
+.property-card:focus-visible{
+
+    outline:3px solid var(--primary);
+
+    outline-offset:5px;
+
+}
+
+/* ==========================================
+            CARD ENTRY
+========================================== */
+
+.property-card{
+
+    animation:cardFade .6s ease;
+
+}
+
+@keyframes cardFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================================
+            RESPONSIVE
+========================================== */
+
+@media(max-width:1024px){
+
+    .cardss{
+
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+
+    }
+
+    .searchcard{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .property-card{
+
+        max-width:100%;
+
+    }
+
+}
+
+@media(max-width:768px){
+    .cardss,
+    .searchcard{
+        grid-template-columns:1fr;
+        gap:18px;
+    }
+
+    .property-image{
+        min-height:200px;
+    }
+
+    .property-body{
+
+        padding:20px;
+
+    }
+
+    .property-body h3{
+
+        font-size:20px;
+
+    }
+
+    .property-price{
+
+        font-size:24px;
+
+    }
+
+    .verified{
+
+        font-size:12px;
+
+        padding:6px 10px;
+
+    }
+
+    .property-info{
+
+        gap:10px;
+
+    }
+
+    .property-info div{
+
+        height:72px;
+
+    }
+
+    .property-info span{
+
+        font-size:18px;
+
+    }
+
+    .property-info p{
+
+        font-size:13px;
+
+    }
+
+    .details-btn{
+
+        height:50px;
+
+        font-size:15px;
+
+    }
+
+}
+
+@media(max-width:480px){
+    .property-body{
+        padding:16px;
+    }
+
+    .property-image{
+        min-height:180px;
+    }
+
+    .property-body h3{
+
+        font-size:18px;
+
+    }
+
+    .property-price{
+
+        font-size:22px;
+
+    }
+
+    .property-location{
+
+        font-size:14px;
+
+    }
+
+    .featured-tag{
+
+        font-size:11px;
+
+        padding:7px 12px;
+
+    }
+
+    .property-type{
+
+        font-size:12px;
+
+    }
+
+    .wishlist-btn{
+
+        width:42px;
+
+        height:42px;
+
+        font-size:18px;
+
+    }
+
+}
