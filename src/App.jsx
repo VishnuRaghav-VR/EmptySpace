@@ -9,10 +9,6 @@ import Footer from './components/Footer';
 import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Login from './Pages/Login';
-import './css/site.css';
-
-
-
 function App() {
 
   const [darkMode, setDarkMode] = useState(false);

@@ -1,13 +1,16 @@
 
 
-* {
-  box-sizing: border-box;
-}
-
-html,
-body,
-#root {
-  min-height: 100%;
-}
+@import "./css/base.css";
+@import "./css/navbar.css";
+@import "./css/hero.css";
+@import "./css/home.css";
+@import "./css/property-cards.css";
+@import "./css/categories.css";
+@import "./css/listing-pages.css";
+@import "./css/filters.css";
+@import "./css/property-details.css";
+@import "./css/auth.css";
+@import "./css/footer.css";
+@import "./css/responsive.css";
 
 

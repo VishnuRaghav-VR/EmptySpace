@@ -1,0 +1,232 @@
+/* Property cards and listing grids */
+.cardss,
+.searchcard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.property-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.property-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.property-image {
+  position: relative;
+  display: block;
+  height: 232px;
+  overflow: hidden;
+  background: var(--surface-soft);
+}
+
+.property-image::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(11, 28, 23, .3));
+  content: "";
+  pointer-events: none;
+}
+
+.property-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .55s ease;
+}
+
+.property-card:hover .property-image img {
+  transform: scale(1.045);
+}
+
+.property-type,
+.wishlist-btn {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 29px;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(25, 55, 47, .67);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  backdrop-filter: blur(8px);
+}
+
+.property-type {
+  left: 14px;
+}
+
+.wishlist-btn {
+  right: 14px;
+  min-width: 30px;
+  justify-content: center;
+  padding: 0 8px;
+  font-size: 18px;
+}
+
+.property-body {
+  padding: 17px 18px 18px;
+}
+
+.property-title-row,
+.property-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.property-title-row h3 {
+  overflow: hidden;
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.property-location {
+  overflow: hidden;
+  margin: 5px 0 15px;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.property-location span {
+  color: var(--accent);
+  font-size: 15px;
+}
+
+.property-price-row {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.property-price {
+  margin: 0;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+
+.dark .property-price {
+  color: #e9c2a4;
+}
+
+.property-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 13px 0 15px;
+}
+
+.property-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.property-info span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.property-info p {
+  margin: 0;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.details-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--ink);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.details-btn:hover {
+  border-color: var(--ink);
+  color: #fff;
+  background: var(--ink);
+}
+
+.dark .details-btn {
+  color: var(--text);
+}
+
+.more-btn {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.more-btn a {
+  display: inline-flex;
+}
+
+.more-properties {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 22px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  transition: color .2s ease, background .2s ease;
+}
+
+.more-properties:hover {
+  color: #fff;
+  background: var(--ink);
+}
+
+.more-btn button {
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  transition: color .2s ease, background .2s ease;
+}
+
+.more-btn button:hover {
+  color: #fff;
+  background: var(--ink);
+}

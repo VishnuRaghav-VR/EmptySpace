@@ -18,6 +18,8 @@ npm run lint
 npm run build
 ```
 
+Styles are grouped by UI area in `src/css/` and loaded in order from `src/index.css`.
+
 ## API
 
 The frontend API client uses `http://localhost:8000` by default. Start the FastAPI backend there and configure its MongoDB and JWT environment variables before using live property data or account forms. When live property loading is unavailable, the home page shows the included sample listings.
