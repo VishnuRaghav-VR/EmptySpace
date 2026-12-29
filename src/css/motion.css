@@ -4,6 +4,78 @@
    fill-mode "backwards" (not "both") keeps hover transforms working after an
    entrance finishes, because a held keyframe would override :hover. */
 
+/* ---------- Opening intro (page load only, CSS only) ----------
+   body::after shows the brand, body::before is a navy curtain that lifts.
+   Both ignore the pointer, so clicks are never blocked. The hero waits for
+   the curtain via --intro-hold. Reduced motion hides the intro entirely. */
+
+:root {
+  --intro-hold: 1.9s;
+}
+
+body::before,
+body::after {
+  position: fixed;
+  pointer-events: none;
+}
+
+body::before {
+  inset: 0;
+  z-index: 9998;
+  background: var(--ink-deep);
+  content: "";
+  animation: introCurtain 1s cubic-bezier(.76, 0, .24, 1) 1.15s both;
+}
+
+body::after {
+  top: 50%;
+  left: 50%;
+  z-index: 9999;
+  width: max-content;
+  color: var(--champagne);
+  font-family: var(--display);
+  font-size: clamp(30px, 5vw, 52px);
+  letter-spacing: .18em;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  content: "EmptySpace";
+  animation: introBrand 1.3s var(--ease-out) .15s both;
+}
+
+@keyframes introBrand {
+  0% {
+    opacity: 0;
+    letter-spacing: .42em;
+    filter: blur(8px);
+  }
+
+  50% {
+    opacity: 1;
+    letter-spacing: .18em;
+    filter: blur(0);
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    letter-spacing: .18em;
+  }
+}
+
+@keyframes introCurtain {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-100%);
+  }
+}
+
 /* ---------- Keyframes ---------- */
 
 @keyframes riseIn {
@@ -119,23 +191,23 @@
 /* ---------- Page and section entrances ---------- */
 
 .hero-badge {
-  animation: riseIn .8s var(--ease-out) backwards .1s;
+  animation: riseIn .8s var(--ease-out) backwards calc(var(--intro-hold) + .1s);
 }
 
 .hero-top h1 {
-  animation: riseIn 1s var(--ease-out) backwards .22s;
+  animation: riseIn 1s var(--ease-out) backwards calc(var(--intro-hold) + .22s);
 }
 
 .hero-top p {
-  animation: riseIn .9s var(--ease-out) backwards .36s;
+  animation: riseIn .9s var(--ease-out) backwards calc(var(--intro-hold) + .36s);
 }
 
 .search-card {
-  animation: riseIn .9s var(--ease-out) backwards .5s;
+  animation: riseIn .9s var(--ease-out) backwards calc(var(--intro-hold) + .5s);
 }
 
 .hero-stats {
-  animation: riseIn .9s var(--ease-out) backwards .65s;
+  animation: riseIn .9s var(--ease-out) backwards calc(var(--intro-hold) + .65s);
 }
 
 .section-heading {
@@ -506,7 +578,7 @@
 
 .hero-top h1 span {
   display: inline-block;
-  animation: wordReveal 1.1s var(--ease-out) backwards .5s;
+  animation: wordReveal 1.1s var(--ease-out) backwards calc(var(--intro-hold) + .5s);
 }
 
 @keyframes wordReveal {
@@ -583,7 +655,9 @@
     scroll-behavior: auto !important;
   }
 
-  .navbar::after {
+  .navbar::after,
+  body::before,
+  body::after {
     display: none;
   }
 }
