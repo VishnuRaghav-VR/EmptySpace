@@ -12,6 +12,12 @@ import Login from './Pages/Login';
 function App() {
 
   const [darkMode, setDarkMode] = useState(false);
+  const [showIntro, setShowIntro] = useState(true);
+
+  useEffect(() => {
+    const introTimer = window.setTimeout(() => setShowIntro(false), 2600);
+    return () => window.clearTimeout(introTimer);
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
@@ -21,6 +27,26 @@ function App() {
   return (
     <BrowserRouter>
       <div className={darkMode ? "dark" : ""}>
+
+        {showIntro && (
+          <div className="site-intro" role="status" aria-label="Welcome to EmptySpace">
+            <div className="intro-architecture" aria-hidden="true">
+              <span className="intro-frame intro-frame-one" />
+              <span className="intro-frame intro-frame-two" />
+              <span className="intro-glow" />
+            </div>
+            <div className="intro-content">
+              <span className="intro-kicker">A NEW WAY TO FIND YOUR PLACE</span>
+              <div className="intro-brand">
+                <span className="intro-mark">E</span>
+                <span>EmptySpace</span>
+              </div>
+              <span className="intro-rule" />
+              <p>Find a place to belong.</p>
+            </div>
+            <span className="intro-caption">DISCOVER · FIND · BELONG</span>
+          </div>
+        )}
 
         {/* Navbar */}
         <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
