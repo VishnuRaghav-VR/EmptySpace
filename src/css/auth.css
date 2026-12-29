@@ -13,7 +13,7 @@
   justify-content: center;
   padding: clamp(40px, 8vw, 110px);
   color: #fff;
-  background: linear-gradient(140deg, rgba(16, 42, 36, .9), rgba(16, 42, 36, .6)),
+  background: linear-gradient(140deg, rgba(11, 31, 58, .9), rgba(11, 31, 58, .6)),
     url("../assets/login.jpeg") center / cover no-repeat;
 }
 
@@ -27,7 +27,7 @@
 }
 
 .auth-story h1 em {
-  color: #e7b494;
+  color: #D9B77A;
   font-weight: 400;
 }
 
@@ -48,7 +48,7 @@
 }
 
 .auth-story-note span {
-  color: #e7b494;
+  color: #D9B77A;
   font-size: 12px;
   font-weight: 700;
 }
@@ -101,13 +101,13 @@
 }
 
 .form-field input::placeholder {
-  color: #a3aaa4;
+  color: #8A93A2;
   font-weight: 400;
 }
 
 .form-field input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(201, 119, 85, .12);
+  box-shadow: 0 0 0 3px rgba(201, 165, 106, .16);
 }
 
 .form-field-pair {

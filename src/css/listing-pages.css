@@ -69,8 +69,7 @@
   min-height: 330px;
   place-items: center;
   padding: 50px 24px;
-  background: linear-gradient(90deg, rgba(16, 42, 36, .86), rgba(16, 42, 36, .43)),
-    url("../assets/bg.jpg") center 55% / cover no-repeat;
+  background: var(--ink-deep);
   text-align: center;
 }
 
@@ -85,7 +84,7 @@
   padding: 7px 12px;
   border: 1px solid rgba(255, 255, 255, .26);
   border-radius: 999px;
-  color: #f0d7bd;
+  color: #E8D3A8;
   background: rgba(255, 255, 255, .1);
   font-size: 10px;
   font-weight: 700;
@@ -134,8 +133,7 @@
   min-height: 250px;
   place-items: center;
   padding: 35px 24px;
-  background: linear-gradient(90deg, rgba(16, 42, 36, .9), rgba(16, 42, 36, .6)),
-    url("../assets/bg.jpg") center 58% / cover no-repeat;
+  background: var(--ink-deep);
   text-align: center;
 }
 
@@ -200,7 +198,7 @@
   z-index: 1090;
   inset: 0;
   visibility: hidden;
-  background: rgba(13, 30, 25, .48);
+  background: rgba(8, 22, 43, .48);
   opacity: 0;
   transition: opacity .2s ease, visibility .2s ease;
 }

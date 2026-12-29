@@ -1,33 +1,41 @@
 ﻿:root {
-  --ink: #19372f;
-  --ink-deep: #102a24;
-  --accent: #c97755;
-  --accent-dark: #a95f43;
-  --canvas: #f5f4ef;
-  --surface: #fffefa;
-  --surface-soft: #ecefe8;
-  --text: #20352f;
-  --muted: #78827c;
-  --border: #e4e6df;
-  --shadow-sm: 0 8px 24px rgba(28, 48, 41, .06);
-  --shadow-md: 0 18px 48px rgba(28, 48, 41, .12);
+  /* Palette: deep navy, warm ivory, champagne gold */
+  --ink: #14305A;
+  --ink-deep: #0B1A33;
+  --accent: #C9A56A;
+  --accent-dark: #8A6A2E;
+  --champagne: #E8D3A8;
+  --canvas: #FBF8F2;
+  --surface: #FFFDF9;
+  --surface-soft: #F3EEE3;
+  --text: #14213A;
+  --muted: #5E6878;
+  --border: #E6DFD0;
+  --shadow-sm: 0 10px 30px rgba(11, 26, 51, .07);
+  --shadow-md: 0 24px 60px rgba(11, 26, 51, .14);
   --radius-sm: 12px;
   --radius-md: 20px;
   --radius-lg: 30px;
   --page-width: 1200px;
   --display: "DM Serif Display", Georgia, serif;
   --body: "DM Sans", Arial, sans-serif;
+
+  /* Motion tokens: one easing family across the site */
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
+  --ease-soft: cubic-bezier(.4, 0, .2, 1);
+  --dur-fast: .2s;
+  --dur-base: .45s;
 }
 
 .dark {
-  --canvas: #15241f;
-  --surface: #1d3029;
-  --surface-soft: #263a32;
-  --text: #edf0e9;
-  --muted: #b1bdb5;
-  --border: #334940;
-  --shadow-sm: 0 8px 24px rgba(0, 0, 0, .16);
-  --shadow-md: 0 18px 48px rgba(0, 0, 0, .28);
+  --canvas: #0B1A33;
+  --surface: #12264A;
+  --surface-soft: #183058;
+  --text: #F4EFE6;
+  --muted: #A9B4C6;
+  --border: #23395F;
+  --shadow-sm: 0 10px 30px rgba(0, 0, 0, .25);
+  --shadow-md: 0 24px 60px rgba(0, 0, 0, .35);
 }
 
 * {
@@ -45,6 +53,7 @@ body {
   color: var(--text);
   font-family: var(--body);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
   transition: background .25s ease, color .25s ease;
 }
 
@@ -73,12 +82,12 @@ img {
 }
 
 ::selection {
-  color: #fff;
-  background: var(--accent);
+  color: var(--ink-deep);
+  background: var(--champagne);
 }
 
 :focus-visible {
-  outline: 3px solid rgba(201, 119, 85, .55);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
