@@ -69,8 +69,7 @@
   min-height: 330px;
   place-items: center;
   padding: 50px 24px;
-  background: linear-gradient(90deg, rgba(11, 31, 58, .86), rgba(11, 31, 58, .43)),
-    url("../assets/bg.jpg") center 55% / cover no-repeat;
+  background: var(--ink-deep);
   text-align: center;
 }
 
@@ -134,8 +133,7 @@
   min-height: 250px;
   place-items: center;
   padding: 35px 24px;
-  background: linear-gradient(90deg, rgba(11, 31, 58, .9), rgba(11, 31, 58, .6)),
-    url("../assets/bg.jpg") center 58% / cover no-repeat;
+  background: var(--ink-deep);
   text-align: center;
 }
 
