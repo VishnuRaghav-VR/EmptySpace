@@ -15,7 +15,7 @@
 
 .footer-left h2 {
   margin: 0 0 10px;
-  color: #f0d7bd;
+  color: #E8D3A8;
   font-family: var(--display);
   font-size: 28px;
   font-weight: 400;
@@ -51,7 +51,7 @@
 }
 
 .footer-links a:hover {
-  color: #f0d7bd;
+  color: #E8D3A8;
 }
 
 .footer-bottom {
@@ -63,5 +63,5 @@
 }
 
 .footer-bottom span {
-  color: #f0d7bd;
+  color: #E8D3A8;
 }

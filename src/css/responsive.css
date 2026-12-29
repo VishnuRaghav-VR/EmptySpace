@@ -65,7 +65,7 @@
     inset: 0;
     display: block;
     visibility: hidden;
-    background: rgba(8, 24, 19, .5);
+    background: rgba(8, 22, 43, .5);
     opacity: 0;
     transition: opacity .2s ease, visibility .2s ease;
   }

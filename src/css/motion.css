@@ -1,0 +1,497 @@
+/* Motion and interaction states.
+   CSS only: transform and opacity for entrances, no animation libraries,
+   no layout-shifting properties. Loaded last so it refines the component files.
+   fill-mode "backwards" (not "both") keeps hover transforms working after an
+   entrance finishes, because a held keyframe would override :hover. */
+
+/* ---------- Keyframes ---------- */
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1.12);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes imageSettle {
+  from {
+    opacity: .4;
+    transform: scale(1.06);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes navDeepen {
+  from {
+    box-shadow: 0 0 0 rgba(8, 22, 43, 0);
+  }
+
+  to {
+    box-shadow: 0 12px 32px rgba(8, 22, 43, .28);
+  }
+}
+
+@keyframes navProgress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Page and section entrances ---------- */
+
+.hero-badge {
+  animation: riseIn .8s var(--ease-out) backwards .1s;
+}
+
+.hero-top h1 {
+  animation: riseIn 1s var(--ease-out) backwards .22s;
+}
+
+.hero-top p {
+  animation: riseIn .9s var(--ease-out) backwards .36s;
+}
+
+.search-card {
+  animation: riseIn .9s var(--ease-out) backwards .5s;
+}
+
+.hero-stats {
+  animation: riseIn .9s var(--ease-out) backwards .65s;
+}
+
+.section-heading {
+  animation: riseIn .8s var(--ease-out) backwards;
+}
+
+.rent-overlay > *,
+.search-hero-content > *,
+.details-hero-content > * {
+  animation: riseIn .9s var(--ease-out) backwards .15s;
+}
+
+.page-title,
+.page-subtitle,
+.rent-top,
+.result-bar {
+  animation: riseIn .8s var(--ease-out) backwards .1s;
+}
+
+.auth-story > * {
+  animation: riseIn .9s var(--ease-out) backwards;
+}
+
+.auth-story > *:nth-child(2) {
+  animation-delay: .1s;
+}
+
+.auth-story > *:nth-child(3) {
+  animation-delay: .2s;
+}
+
+.auth-card > * {
+  animation: riseIn .7s var(--ease-out) backwards;
+}
+
+.auth-card > *:nth-child(2) {
+  animation-delay: .06s;
+}
+
+.auth-card > *:nth-child(3) {
+  animation-delay: .12s;
+}
+
+.auth-card > *:nth-child(n+4) {
+  animation-delay: .18s;
+}
+
+/* ---------- Staggered cards and categories ---------- */
+
+.categories-grid > .category-card {
+  animation: cardRise .8s var(--ease-out) backwards;
+}
+
+.categories-grid > .category-card:nth-child(2) { animation-delay: .08s; }
+.categories-grid > .category-card:nth-child(3) { animation-delay: .16s; }
+.categories-grid > .category-card:nth-child(4) { animation-delay: .24s; }
+
+.property-card {
+  animation: cardRise .8s var(--ease-out) backwards;
+}
+
+.property-card:nth-child(2) { animation-delay: .07s; }
+.property-card:nth-child(3) { animation-delay: .14s; }
+.property-card:nth-child(4) { animation-delay: .21s; }
+.property-card:nth-child(5) { animation-delay: .28s; }
+.property-card:nth-child(n+6) { animation-delay: .35s; }
+
+/* ---------- Hero photo zoom ---------- */
+
+.hero::before {
+  animation: heroZoom 16s var(--ease-out) both;
+}
+
+.rent-hero,
+.search-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+/* ---------- Property details ---------- */
+
+.details-hero > img {
+  animation: imageSettle 1.6s var(--ease-out) backwards;
+}
+
+.details-left > .detail-card,
+.details-right > .price-card,
+.details-right > .agent-card {
+  animation: riseIn .8s var(--ease-out) backwards;
+}
+
+.details-left > .detail-card:nth-child(2) { animation-delay: .08s; }
+.details-left > .detail-card:nth-child(3) { animation-delay: .16s; }
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+  border-bottom: 1px solid rgba(217, 183, 122, .14);
+}
+
+/* Shadow deepens as the page scrolls (scroll-driven, no JS) */
+@supports (animation-timeline: scroll()) {
+  .navbar {
+    animation: navDeepen linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0% 4%;
+  }
+
+  .navbar::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-dark), var(--champagne));
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: navProgress linear both;
+    animation-timeline: scroll(root);
+    content: "";
+    pointer-events: none;
+  }
+}
+
+.nav-link:not(.active)::after {
+  position: absolute;
+  right: 0;
+  bottom: -10px;
+  left: 0;
+  height: 1px;
+  background: var(--champagne);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .4s var(--ease-out);
+  content: "";
+}
+
+.nav-link:not(.active):hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-signup,
+.mobile-login {
+  transition: transform .3s var(--ease-out), background .3s var(--ease-out), color .3s var(--ease-out);
+}
+
+/* ---------- Search: focus glow and suggestions ---------- */
+
+.search-card {
+  transition: box-shadow .5s var(--ease-out), border-color .5s var(--ease-out), transform .5s var(--ease-out);
+}
+
+.search-card:focus-within {
+  border-color: rgba(217, 183, 122, .6);
+  box-shadow: 0 18px 45px rgba(8, 22, 43, .22), 0 0 0 4px rgba(201, 165, 106, .22);
+}
+
+.suggestions {
+  animation: dropIn .3s var(--ease-out) backwards;
+}
+
+.suggestions button {
+  transition: background .2s ease, color .2s ease;
+}
+
+.suggestions button:hover {
+  color: var(--accent-dark);
+}
+
+.search-box input {
+  transition: color .2s ease;
+}
+
+/* ---------- Cards: lift, image zoom, gold edge ---------- */
+
+.category-card {
+  transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out), border-color .5s var(--ease-out);
+}
+
+.category-card:hover {
+  border-color: rgba(201, 165, 106, .5);
+  transform: translateY(-6px);
+}
+
+.category-icon {
+  transition: transform .6s var(--ease-out), background .4s ease;
+}
+
+.category-card:hover .category-icon {
+  transform: scale(1.06);
+}
+
+.category-btn span {
+  display: inline-block;
+  transition: transform .4s var(--ease-out);
+}
+
+.category-card:hover .category-btn span {
+  transform: translate3d(2px, -2px, 0);
+}
+
+.property-card {
+  transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out), border-color .5s var(--ease-out);
+}
+
+.property-card:hover {
+  border-color: rgba(201, 165, 106, .45);
+  transform: translateY(-6px);
+}
+
+.property-image img {
+  transition: transform 1s var(--ease-out);
+}
+
+.property-card:hover .property-image img {
+  transform: scale(1.05);
+}
+
+.wishlist-btn {
+  transition: background .3s ease, transform .3s var(--ease-out);
+}
+
+.wishlist-btn:hover {
+  background: rgba(201, 165, 106, .85);
+  transform: scale(1.08);
+}
+
+.details-btn {
+  transition: color .3s ease, background .3s ease, border-color .3s ease, transform .3s var(--ease-out);
+}
+
+.details-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* ---------- Buttons: hover and press ---------- */
+
+.search-btn,
+.auth-submit,
+.nav-signup,
+.mobile-login,
+.contact-btn,
+.agent-contact,
+.apply-filter-btn,
+.more-properties,
+.more-btn button {
+  transition: transform .25s var(--ease-out), background .3s var(--ease-out), color .3s var(--ease-out), border-color .3s var(--ease-out);
+}
+
+.search-btn:active,
+.auth-submit:active,
+.nav-signup:active,
+.mobile-login:active,
+.contact-btn:active,
+.agent-contact:active,
+.apply-filter-btn:active,
+.more-properties:active,
+.more-btn button:active,
+.details-btn:active {
+  transform: scale(.98);
+}
+
+.contact-btn:hover,
+.agent-contact:hover,
+.apply-filter-btn:hover {
+  background: var(--ink-deep);
+}
+
+.theme-btn {
+  transition: background .3s ease, transform .3s var(--ease-out);
+}
+
+.theme-btn:active {
+  transform: scale(.94);
+}
+
+/* ---------- Filters ---------- */
+
+.filter-box label {
+  transition: color .2s ease;
+}
+
+.filter-box label:hover {
+  color: var(--text);
+}
+
+.filter-sidebar-active {
+  animation: slideInFromRight .45s var(--ease-out) backwards;
+}
+
+.mobile-filter-overlay {
+  transition: opacity .35s ease, visibility .35s ease;
+}
+
+/* ---------- Auth ---------- */
+
+.form-field input {
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+/* ---------- Footer ---------- */
+
+.footer-links a {
+  transition: color .3s ease, transform .3s var(--ease-out);
+}
+
+.footer-links a:hover {
+  transform: translateX(3px);
+}
+
+/* ---------- Mobile navigation ---------- */
+
+@media (max-width: 760px) {
+  .mobile-menu {
+    transition: transform .45s var(--ease-out), visibility .45s step-end, box-shadow .45s var(--ease-out);
+  }
+
+  .mobile-menu.active {
+    transition: transform .45s var(--ease-out), visibility 0s, box-shadow .45s var(--ease-out);
+  }
+
+  .nav-overlay {
+    transition: opacity .35s ease, visibility .35s ease;
+  }
+
+  .mobile-menu.active .mobile-link {
+    animation: slideInLeft .45s var(--ease-out) backwards;
+  }
+
+  .mobile-menu.active .mobile-link:nth-child(1) { animation-delay: .12s; }
+  .mobile-menu.active .mobile-link:nth-child(2) { animation-delay: .18s; }
+  .mobile-menu.active .mobile-link:nth-child(3) { animation-delay: .24s; }
+  .mobile-menu.active .mobile-link:nth-child(4) { animation-delay: .3s; }
+
+  .mobile-menu.active .mobile-bottom {
+    animation: riseIn .5s var(--ease-out) backwards .34s;
+  }
+
+  .mobile-link {
+    transition: background .25s ease, color .25s ease;
+  }
+}
+
+/* ---------- Reduced motion: show final states, no movement ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .navbar::after {
+    display: none;
+  }
+}
