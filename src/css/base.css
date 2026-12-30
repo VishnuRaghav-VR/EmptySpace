@@ -238,7 +238,7 @@ ol {
 
 .container {
   width: 100%;
-  max-width: calc(var(--container) + var(--gutter) * 2);
+  max-width: calc(var(--container) + var(--gutter) * 10);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
