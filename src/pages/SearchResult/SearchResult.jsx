@@ -6,12 +6,12 @@ import {
   PiSlidersHorizontal,
   PiX,
 } from "react-icons/pi";
-import PropertyCard from "../components/PropertyCard";
-import FilterSidebar from "../components/FilterSidebar";
-import sampleProperties from "../Data/properties";
-import { getAllProperties } from "../services/propertyService";
-import { PRICE_RANGE, formatCompactINR, formatSlugLabel } from "../utils/format";
-import useReveal from "../hooks/useReveal";
+import PropertyCard from "../../components/PropertyCard/PropertyCard";
+import FilterSidebar from "../../components/FilterSidebar/FilterSidebar";
+import sampleProperties from "../../Data/properties";
+import { getAllProperties } from "../../services/propertyService";
+import { PRICE_RANGE, formatCompactINR, formatSlugLabel } from "../../utils/format";
+import useReveal from "../../hooks/useReveal";
 
 function SearchResult() {
   const location = useLocation();

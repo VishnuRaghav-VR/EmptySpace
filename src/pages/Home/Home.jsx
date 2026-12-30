@@ -10,15 +10,15 @@ import {
   PiStarFill,
   PiUserPlus,
 } from "react-icons/pi";
-import Hero from "../components/Hero";
-import PropertyCard from "../components/PropertyCard";
-import Categories from "../components/Categories";
-import CountUp from "../components/CountUp";
-import categories from "../Data/categories";
-import sampleProperties from "../Data/properties";
-import { getAllProperties } from "../services/propertyService";
-import { about, interior4, prop4 } from "../assets/images";
-import useReveal from "../hooks/useReveal";
+import Hero from "../../components/Hero/Hero";
+import PropertyCard from "../../components/PropertyCard/PropertyCard";
+import Categories from "../../components/Categories/Categories";
+import CountUp from "../../components/CountUp/CountUp";
+import categories from "../../Data/categories";
+import sampleProperties from "../../Data/properties";
+import { getAllProperties } from "../../services/propertyService";
+import { about, interior4, prop4 } from "../../assets/images";
+import useReveal from "../../hooks/useReveal";
 
 const FEATURES = [
   {

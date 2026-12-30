@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import Home from "./Pages/Home";
-import PropertyDetails from "./Pages/PropertyCardDetails";
-import Signup from "./Pages/Signup";
-import Buy_Page from "./Pages/BuyPage";
-import Rent_Page from "./Pages/RentPage";
-import Navbar from "./components/Navbar";
-import Search from "./Pages/SearchResult";
-import Footer from "./components/Footer";
-import ScrollToTop from "./components/ScrollToTop";
-import ScrollProgress from "./components/ScrollProgress";
-import Login from "./Pages/Login";
+import Home from "./pages/Home/Home";
+import PropertyDetails from "./pages/PropertyDetails/PropertyDetails";
+import Signup from "./pages/Signup/Signup";
+import Buy_Page from "./pages/BuyPage/BuyPage";
+import Rent_Page from "./pages/RentPage/RentPage";
+import Navbar from "./components/Navbar/Navbar";
+import Search from "./pages/SearchResult/SearchResult";
+import Footer from "./components/Footer/Footer";
+import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
+import ScrollProgress from "./components/ScrollProgress/ScrollProgress";
+import Login from "./pages/Login/Login";
 
 const THEME_KEY = "emptyspace:theme";
 

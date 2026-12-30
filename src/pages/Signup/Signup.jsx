@@ -10,10 +10,10 @@ import {
   PiUser,
   PiWarningCircle,
 } from "react-icons/pi";
-import { registerUser } from "../services/authService";
-import PasswordInput from "../components/PasswordInput";
-import useReveal from "../hooks/useReveal";
-import { catVilla as authImage } from "../assets/images";
+import { registerUser } from "../../services/authService";
+import PasswordInput from "../../components/PasswordInput/PasswordInput";
+import useReveal from "../../hooks/useReveal";
+import { catVilla as authImage } from "../../assets/images";
 
 function Signup() {
   useReveal("signup");

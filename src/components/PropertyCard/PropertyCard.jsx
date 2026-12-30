@@ -9,9 +9,9 @@ import {
   PiHeartFill,
   PiMapPin,
 } from "react-icons/pi";
-import { formatArea, formatPriceParts } from "../utils/format";
-import { isWishlisted, toggleWishlist } from "../utils/wishlist";
-import { prop1 } from "../assets/images";
+import { formatArea, formatPriceParts } from "../../utils/format";
+import { isWishlisted, toggleWishlist } from "../../utils/wishlist";
+import { prop1 } from "../../assets/images";
 
 function PropertyCard(props) {
   const {

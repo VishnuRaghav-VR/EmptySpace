@@ -8,11 +8,11 @@ import {
   PiSealCheck,
   PiWarningCircle,
 } from "react-icons/pi";
-import { loginUser } from "../services/authService";
-import { useAuth } from "../context/authContextValue";
-import PasswordInput from "../components/PasswordInput";
-import useReveal from "../hooks/useReveal";
-import { lounge as authImage } from "../assets/images";
+import { loginUser } from "../../services/authService";
+import { useAuth } from "../../context/authContextValue";
+import PasswordInput from "../../components/PasswordInput/PasswordInput";
+import useReveal from "../../hooks/useReveal";
+import { lounge as authImage } from "../../assets/images";
 
 function Login() {
   useReveal("login");

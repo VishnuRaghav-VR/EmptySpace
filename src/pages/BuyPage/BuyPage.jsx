@@ -4,11 +4,11 @@ import {
   PiArrowRight,
   PiSlidersHorizontal,
 } from "react-icons/pi";
-import PropertyCard from "../components/PropertyCard";
-import CountUp from "../components/CountUp";
-import properties from "../Data/properties";
-import { formatCompactINR } from "../utils/format";
-import useReveal from "../hooks/useReveal";
+import PropertyCard from "../../components/PropertyCard/PropertyCard";
+import CountUp from "../../components/CountUp/CountUp";
+import properties from "../../Data/properties";
+import { formatCompactINR } from "../../utils/format";
+import useReveal from "../../hooks/useReveal";
 
 function Buy_Page() {
   const buyProperties = properties.filter(

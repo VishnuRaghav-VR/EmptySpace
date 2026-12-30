@@ -6,9 +6,9 @@ import {
   PiMapPin,
   PiStarFill,
 } from "react-icons/pi";
-import Cities from "../Data/Cities";
-import CountUp from "./CountUp";
-import { hero as heroImage, prop1 } from "../assets/images";
+import Cities from "../../Data/Cities";
+import CountUp from "../CountUp/CountUp";
+import { hero as heroImage, prop1 } from "../../assets/images";
 
 const PURPOSES = [
   { value: "", label: "All" },

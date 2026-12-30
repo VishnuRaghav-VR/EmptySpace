@@ -27,16 +27,16 @@ import {
   PiSwimmingPool,
   PiTree,
 } from "react-icons/pi";
-import properties from "../Data/properties";
-import { getPropertyById } from "../services/propertyService";
+import properties from "../../Data/properties";
+import { getPropertyById } from "../../services/propertyService";
 import {
   formatArea,
   formatCompactINR,
   formatINR,
-} from "../utils/format";
-import { isWishlisted, toggleWishlist } from "../utils/wishlist";
-import { prop1 } from "../assets/images";
-import useReveal from "../hooks/useReveal";
+} from "../../utils/format";
+import { isWishlisted, toggleWishlist } from "../../utils/wishlist";
+import { prop1 } from "../../assets/images";
+import useReveal from "../../hooks/useReveal";
 
 const AMENITY_ICONS = {
   "private pool": PiSwimmingPool,

@@ -1,12 +1,35 @@
+/* Global styles (tokens, reset, shared helpers live in ./css/base.css).
+   Component + page styles live next to their JSX inside their own folders.
+   Order mirrors the original stylesheet order so the cascade stays predictable. */
 @import "./css/base.css";
-@import "./css/navbar.css";
-@import "./css/hero.css";
-@import "./css/home.css";
-@import "./css/property-cards.css";
-@import "./css/listing-pages.css";
-@import "./css/filters.css";
-@import "./css/property-details.css";
-@import "./css/auth.css";
-@import "./css/footer.css";
+
+/* Shared shell */
+@import "./components/Navbar/Navbar.css";
+@import "./components/Hero/Hero.css";
+
+/* Home */
+@import "./components/Categories/Categories.css";
+@import "./pages/Home/Home.css";
+
+/* Listings */
+@import "./components/PropertyCard/PropertyCard.css";
+@import "./pages/BuyPage/BuyPage.css";
+@import "./pages/RentPage/RentPage.css";
+@import "./pages/SearchResult/SearchResult.css";
+@import "./components/FilterSidebar/FilterSidebar.css";
+
+/* Property details */
+@import "./pages/PropertyDetails/PropertyDetails.css";
+
+/* Auth */
+@import "./pages/Login/Login.css";
+@import "./pages/Signup/Signup.css";
+@import "./components/PasswordInput/PasswordInput.css";
+
+/* Footer + scroll progress */
+@import "./components/Footer/Footer.css";
+@import "./components/ScrollProgress/ScrollProgress.css";
+
+/* Global motion + responsive overrides (loaded last so they win) */
 @import "./css/motion.css";
 @import "./css/responsive.css";

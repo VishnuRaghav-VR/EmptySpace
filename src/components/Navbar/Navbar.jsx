@@ -7,7 +7,7 @@ import {
   PiSun,
   PiX,
 } from "react-icons/pi";
-import { useAuth } from "../context/authContextValue";
+import { useAuth } from "../../context/authContextValue";
 
 const NAV_LINKS = [
   { to: "/", label: "Home", end: true },

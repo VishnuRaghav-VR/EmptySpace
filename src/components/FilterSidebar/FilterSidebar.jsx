@@ -13,7 +13,7 @@ import {
   PiWarehouse,
   PiX,
 } from "react-icons/pi";
-import { PRICE_RANGE, formatCompactINR } from "../utils/format";
+import { PRICE_RANGE, formatCompactINR } from "../../utils/format";
 
 const PROPERTY_TYPES = [
   { value: "flat", label: "Flat", icon: PiBuildings },
