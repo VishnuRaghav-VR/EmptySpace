@@ -1,28 +1,42 @@
-const categoriess = [
+import { catFlat, catVilla, catPlot, catCommercial } from "../assets/images";
+
+const categories = [
   {
     id: 1,
-    icon: "🏠",
+    icon: "flat",
     category: "Flats",
-    details: "Modern apartments with community amenities.",
+    slug: "flat",
+    details: "Apartments and penthouses with community amenities and city conveniences.",
+    image: catFlat,
+    count: "1,240+ listings",
   },
   {
     id: 2,
-    icon: "🏡",
+    icon: "villa",
     category: "Villas",
-    details: "Luxury villas for families and private retreats.",
+    slug: "villa",
+    details: "Private homes, farmhouses and gated villas for spacious living.",
+    image: catVilla,
+    count: "380+ listings",
   },
   {
     id: 3,
-    icon: "🌳",
+    icon: "plot",
     category: "Plots",
-    details: "Residential and commercial land for future growth.",
+    slug: "plot",
+    details: "Residential and commercial land parcels ready for your next chapter.",
+    image: catPlot,
+    count: "210+ listings",
   },
   {
     id: 4,
-    icon: "🏢",
+    icon: "commercial",
     category: "Commercial",
-    details: "Office spaces, shops, and prime investment buildings.",
+    slug: "commercial",
+    details: "Offices, retail spaces and investment-ready commercial floors.",
+    image: catCommercial,
+    count: "150+ listings",
   },
 ];
 
-export default categoriess;
+export default categories;

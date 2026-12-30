@@ -1,107 +1,109 @@
-import Propertycard from "../components/PropertyCard";
+import { Link } from "react-router-dom";
+import {
+  PiArrowLeft,
+  PiArrowRight,
+  PiSlidersHorizontal,
+} from "react-icons/pi";
+import PropertyCard from "../components/PropertyCard";
+import CountUp from "../components/CountUp";
 import properties from "../Data/properties";
-import { NavLink } from "react-router-dom";
+import { formatCompactINR } from "../utils/format";
+import useReveal from "../hooks/useReveal";
 
 function Buy_Page() {
+  const buyProperties = properties.filter(
+    (item) => item.type?.toLowerCase() === "sale"
+  );
+  const startingPrice = buyProperties.length
+    ? Math.min(...buyProperties.map((item) => Number(item.price) || 0))
+    : 0;
 
-    const buyProperties = properties.filter(
-        (item) => item.type?.toLowerCase() === "sale"
-    );
+  useReveal(`buy-${buyProperties.length}`);
 
-    return (
+  return (
+    <main className="buy-page">
+      <section className="page-hero page-hero--buy">
+        <div className="container page-hero__inner">
+          <Link to="/" className="page-hero__back">
+            <PiArrowLeft aria-hidden="true" /> Back to home
+          </Link>
+          <span className="eyebrow eyebrow--light">Buy a home</span>
+          <h1>Properties for sale, picked with care</h1>
+          <p>
+            Explore verified flats, villas, plots and office spaces available to
+            buy across India&apos;s most liveable addresses.
+          </p>
 
-        <main className="buy-page">
-
-            <div className="to-back">
-
-                <NavLink to="/" className="back-home">
-
-                    ← Back to Home
-
-                </NavLink>
-
+          <div className="page-hero__stats">
+            <div>
+              <strong>
+                <CountUp value={String(buyProperties.length)} />
+              </strong>
+              <span>Homes for sale</span>
             </div>
-
-            <div className="page-shell">
-
-                <h1 className="page-title">
-
-                    Properties for Sale
-
-                </h1>
-
-                <p className="page-subtitle">
-
-                    Discover premium apartments, villas, plots and commercial properties available for sale across India.
-
-                </p>
-
-                {
-
-                    buyProperties.length > 0 ?
-
-                        <div className="cardss">
-
-                            {
-
-                                buyProperties.map((item) => (
-
-                                    <Propertycard
-
-                                        key={item.id}
-
-                                        id={item.id}
-
-                                        propertyName={item.name}
-
-                                        price={item.price}
-
-                                        type={item.type}
-
-                                        location={item.location}
-
-                                        srcs={item.image}
-
-                                        bedrooms={item.bedrooms}
-
-                                        bathrooms={item.bathrooms}
-
-                                        area={item.area}
-
-                                    />
-
-                                ))
-
-                            }
-
-                        </div>
-
-                        :
-
-                        <div className="empty-properties">
-
-                            <h2>
-
-                                No Properties Found
-
-                            </h2>
-
-                            <p>
-
-                                There are currently no properties available for sale.
-
-                            </p>
-
-                        </div>
-
-                }
-
+            <div>
+              <strong>
+                <CountUp value={formatCompactINR(startingPrice)} />
+              </strong>
+              <span>Starting price</span>
             </div>
+            <div>
+              <strong>
+                <CountUp value="100%" />
+              </strong>
+              <span>Verified listings</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        </main>
+      <section className="container listing-shell">
+        <div className="section-head" data-reveal>
+          <div className="section-head__copy">
+            <span className="eyebrow">Available to buy</span>
+            <h2>Find a home worth coming back to</h2>
+            <p>
+              Every sale listing includes clear pricing, honest photos and the
+              details that matter before you book a visit.
+            </p>
+          </div>
+          <Link to="/search?type=Sale" className="btn btn--ghost">
+            Refine with filters <PiSlidersHorizontal aria-hidden="true" />
+          </Link>
+        </div>
 
-    );
-
+        {buyProperties.length > 0 ? (
+          <div className="property-grid">
+            {buyProperties.map((item, index) => (
+              <PropertyCard
+                key={item.id}
+                id={item.id}
+                propertyName={item.name}
+                price={item.price}
+                purpose={item.type}
+                propertyType={item.propertyType}
+                furnished={item.furnished}
+                location={item.location}
+                srcs={item.image}
+                bedrooms={item.bedrooms}
+                bathrooms={item.bathrooms}
+                area={item.area}
+                delay={(index % 3) * 90}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="empty-state" data-reveal>
+            <h2>No properties for sale right now</h2>
+            <p>New sale listings are added every week — check back soon.</p>
+            <Link to="/search" className="btn btn--primary">
+              Browse all properties <PiArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+        )}
+      </section>
+    </main>
+  );
 }
 
 export default Buy_Page;

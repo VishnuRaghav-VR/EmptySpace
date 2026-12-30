@@ -1,398 +1,205 @@
-import { useEffect, useState } from "react";
-import { FaFilter, FaHome, FaBuilding, FaTree, FaWarehouse } from "react-icons/fa";
-import { MdBedroomParent } from "react-icons/md";
-import { IoCarSport } from "react-icons/io5";
-import { GiGymBag } from "react-icons/gi";
-import { RiArrowDropDownLine } from "react-icons/ri";
+import {
+  PiBarbell,
+  PiBed,
+  PiBuildings,
+  PiCar,
+  PiCheck,
+  PiCurrencyInr,
+  PiElevator,
+  PiHouseLine,
+  PiSlidersHorizontal,
+  PiSparkle,
+  PiTree,
+  PiWarehouse,
+  PiX,
+} from "react-icons/pi";
+import { PRICE_RANGE, formatCompactINR } from "../utils/format";
+
+const PROPERTY_TYPES = [
+  { value: "flat", label: "Flat", icon: PiBuildings },
+  { value: "villa", label: "Villa", icon: PiHouseLine },
+  { value: "plot", label: "Plot", icon: PiTree },
+  { value: "commercial", label: "Commercial", icon: PiWarehouse },
+];
+
+const BHK_OPTIONS = [
+  { value: 1, label: "1 BHK" },
+  { value: 2, label: "2 BHK" },
+  { value: 3, label: "3 BHK" },
+  { value: 4, label: "4+ BHK" },
+];
+
+const AMENITIES = [
+  { value: "Parking", label: "Parking", icon: PiCar },
+  { value: "Lift", label: "Lift", icon: PiElevator },
+  { value: "Gym", label: "Gym", icon: PiBarbell },
+];
+
+function CheckRow({ checked, onChange, icon: Icon, children }) {
+  return (
+    <label className="filter-check">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(event) => onChange(event.target.checked)}
+      />
+      <span className="filter-check__box" aria-hidden="true">
+        <PiCheck />
+      </span>
+      {Icon && <Icon className="filter-check__icon" aria-hidden="true" />}
+      <span className="filter-check__label">{children}</span>
+    </label>
+  );
+}
 
 function FilterSidebar({
-
-    selectedPropertyType,
-    setSelectedPropertyType,
-
-    selectedBHK,
-    setselectedBHK,
-
-    selectedAmenities,
-    setselectedAmenities,
-
-    maxPrice,
-    setMaxPrice,
-
-    isFilterOpen,
-    setIsFilterOpen
-
+  selectedPropertyType,
+  setSelectedPropertyType,
+  selectedBHK,
+  setSelectedBHK,
+  selectedAmenities,
+  setSelectedAmenities,
+  maxPrice,
+  setMaxPrice,
+  isFilterOpen,
+  setIsFilterOpen,
 }) {
-
-    const [isMobileView, setIsMobileView] = useState(false);
-
-    useEffect(() => {
-        const handleResize = () => setIsMobileView(window.innerWidth <= 768);
-        handleResize();
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
-
-    const sidebarClassName = isMobileView && isFilterOpen ? "filter-sidebar-active" : "filter-sidebar";
-
-    const resetFilters = () => {
-
-        setSelectedPropertyType([]);
-
-        setselectedBHK([]);
-
-        setselectedAmenities([]);
-
-        setMaxPrice(1000000000);
-
-    };
-
-    const handleProperty = (value, checked) => {
-
-        setSelectedPropertyType(prev =>
-
-            checked
-
-                ? [...prev, value]
-
-                : prev.filter(item => item !== value)
-
-        );
-
-    };
-
-    const handleBHK = (value, checked) => {
-
-        setselectedBHK(prev =>
-
-            checked
-
-                ? [...prev, value]
-
-                : prev.filter(item => item !== value)
-
-        );
-
-    };
-
-    const handleAmenities = (value, checked) => {
-
-        setselectedAmenities(prev =>
-
-            checked
-
-                ? [...prev, value]
-
-                : prev.filter(item => item !== value)
-
-        );
-
-    };
-
-    return (
-
-        <>
-
-            {/* Desktop */}
-
-            <aside className={sidebarClassName}>
-
-                <div className="filter-header">
-
-                    <div>
-
-                        <FaFilter />
-
-                        <h2>Filters</h2>
-
-                    </div>
-
-                    <button
-
-                        className="clear-btn"
-
-                        onClick={resetFilters}
-
-                    >
-
-                        Reset
-
-                    </button>
-
-                </div>
-
-                {/* PROPERTY */}
-
-                <div className="filter-box">
-
-                    <h3>
-
-                        <FaHome />
-
-                        Property Type
-
-                    </h3>
-
-                    <label>
-
-                        <input
-
-                            type="checkbox"
-
-                            checked={selectedPropertyType.includes("flat")}
-
-                            onChange={(e) =>
-
-                                handleProperty("flat", e.target.checked)
-
-                            }
-
-                        />
-
-                        <FaBuilding />
-
-                        Flat
-
-                    </label>
-
-                    <label>
-
-                        <input
-
-                            type="checkbox"
-
-                            checked={selectedPropertyType.includes("villa")}
-
-                            onChange={(e) =>
-
-                                handleProperty("villa", e.target.checked)
-
-                            }
-
-                        />
-
-                        🏡 Villa
-
-                    </label>
-
-                    <label>
-
-                        <input
-
-                            type="checkbox"
-
-                            checked={selectedPropertyType.includes("plot")}
-
-                            onChange={(e) =>
-
-                                handleProperty("plot", e.target.checked)
-
-                            }
-
-                        />
-
-                        <FaTree />
-
-                        Plot
-
-                    </label>
-
-                    <label>
-
-                        <input
-
-                            type="checkbox"
-
-                            checked={selectedPropertyType.includes("commercial")}
-
-                            onChange={(e) =>
-
-                                handleProperty("commercial", e.target.checked)
-
-                            }
-
-                        />
-
-                        <FaWarehouse />
-
-                        Commercial
-
-                    </label>
-
-                </div>
-
-                {/* PRICE */}
-
-                <div className="filter-box">
-
-                    <h3>
-
-                        💰 Budget
-
-                    </h3>
-
-                    <input
-
-                        type="range"
-
-                        min="1000000"
-
-                        max="1000000000"
-
-                        step="10000"
-
-                        value={maxPrice}
-
-                        onChange={(e) =>
-
-                            setMaxPrice(Number(e.target.value))
-
-                        }
-
-                    />
-
-                    <div className="price-value">
-
-                        ₹ {Number(maxPrice).toLocaleString("en-IN")}
-
-                    </div>
-
-                </div>
-
-                {/* BHK */}
-
-                <div className="filter-box">
-
-                    <h3>
-
-                        <MdBedroomParent />
-
-                        BHK
-
-                    </h3>
-
-                    {[1,2,3,4].map((item)=>(
-
-                        <label key={item}>
-
-                            <input
-
-                                type="checkbox"
-
-                                checked={selectedBHK.includes(item)}
-
-                                onChange={(e)=>
-
-                                    handleBHK(item,e.target.checked)
-
-                                }
-
-                            />
-
-                            {item === 4 ? "4+ BHK" : `${item} BHK`}
-
-                        </label>
-
-                    ))}
-
-                </div>
-
-                {/* AMENITIES */}
-
-                <div className="filter-box">
-
-                    <h3>
-
-                        <RiArrowDropDownLine />
-
-                        Amenities
-
-                    </h3>
-
-                    <label>
-
-                        <input
-
-                            type="checkbox"
-
-                            checked={selectedAmenities.includes("Parking")}
-
-                            onChange={(e)=>
-
-                                handleAmenities("Parking",e.target.checked)
-
-                            }
-
-                        />
-
-                        <IoCarSport />
-
-                        Parking
-
-                    </label>
-
-                    <label>
-
-                        <input
-
-                            type="checkbox"
-
-                            checked={selectedAmenities.includes("Lift")}
-
-                            onChange={(e)=>
-
-                                handleAmenities("Lift",e.target.checked)
-
-                            }
-
-                        />
-
-                        🛗 Lift
-
-                    </label>
-
-                    <label>
-
-                        <input
-
-                            type="checkbox"
-
-                            checked={selectedAmenities.includes("Gym")}
-
-                            onChange={(e)=>
-
-                                handleAmenities("Gym",e.target.checked)
-
-                            }
-
-                        />
-
-                        <GiGymBag />
-
-                        Gym
-
-                    </label>
-
-                </div>
-
-                <button
-
-                    className="apply-filter-btn"
-
-                    onClick={() => setIsFilterOpen(false)}
-
-                >
-
-                    Apply Filters
-
-                </button>
-
-            </aside>
-
-        </>
-
+  const resetFilters = () => {
+    setSelectedPropertyType([]);
+    setSelectedBHK([]);
+    setSelectedAmenities([]);
+    setMaxPrice(PRICE_RANGE.max);
+  };
+
+  const toggleValue = (setter, value, checked) => {
+    setter((previous) =>
+      checked ? [...previous, value] : previous.filter((item) => item !== value)
     );
+  };
 
+  const activeCount =
+    selectedPropertyType.length +
+    selectedBHK.length +
+    selectedAmenities.length +
+    (maxPrice < PRICE_RANGE.max ? 1 : 0);
+
+  const range = PRICE_RANGE.max - PRICE_RANGE.min;
+  const fillPercentage = range > 0 ? ((maxPrice - PRICE_RANGE.min) / range) * 100 : 0;
+
+  return (
+    <aside
+      className={`filter-panel${isFilterOpen ? " is-open" : ""}`}
+      aria-label="Filter properties"
+    >
+      <div className="filter-head">
+        <div className="filter-head__title">
+          <PiSlidersHorizontal aria-hidden="true" />
+          <h2>Filters</h2>
+          {activeCount > 0 && <span className="filter-count">{activeCount}</span>}
+        </div>
+        <div className="filter-head__actions">
+          <button
+            type="button"
+            className="filter-reset"
+            onClick={resetFilters}
+            disabled={activeCount === 0}
+          >
+            Reset
+          </button>
+          <button
+            type="button"
+            className="icon-btn filter-close"
+            aria-label="Close filters"
+            onClick={() => setIsFilterOpen(false)}
+          >
+            <PiX aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div className="filter-group">
+        <h3>
+          <PiSparkle aria-hidden="true" /> Property type
+        </h3>
+        {PROPERTY_TYPES.map((item) => (
+          <CheckRow
+            key={item.value}
+            icon={item.icon}
+            checked={selectedPropertyType.includes(item.value)}
+            onChange={(checked) => toggleValue(setSelectedPropertyType, item.value, checked)}
+          >
+            {item.label}
+          </CheckRow>
+        ))}
+      </div>
+
+      <div className="filter-group">
+        <h3>
+          <PiCurrencyInr aria-hidden="true" /> Max budget
+        </h3>
+        <div className="price-range">
+          <div className="price-range__value">
+            <span>Up to</span>
+            <strong>{formatCompactINR(maxPrice)}</strong>
+          </div>
+          <input
+            type="range"
+            min={PRICE_RANGE.min}
+            max={PRICE_RANGE.max}
+            step={PRICE_RANGE.step}
+            value={maxPrice}
+            aria-label="Maximum budget"
+            aria-valuetext={`Up to ${formatCompactINR(maxPrice)}`}
+            onChange={(event) => setMaxPrice(Number(event.target.value))}
+            style={{ "--fill": `${fillPercentage}%` }}
+          />
+          <div className="price-range__scale" aria-hidden="true">
+            <span>₹0</span>
+            <span>₹10 Cr</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="filter-group">
+        <h3>
+          <PiBed aria-hidden="true" /> Bedrooms
+        </h3>
+        {BHK_OPTIONS.map((item) => (
+          <CheckRow
+            key={item.value}
+            checked={selectedBHK.includes(item.value)}
+            onChange={(checked) => toggleValue(setSelectedBHK, item.value, checked)}
+          >
+            {item.label}
+          </CheckRow>
+        ))}
+      </div>
+
+      <div className="filter-group">
+        <h3>
+          <PiSparkle aria-hidden="true" /> Amenities
+        </h3>
+        {AMENITIES.map((item) => (
+          <CheckRow
+            key={item.value}
+            icon={item.icon}
+            checked={selectedAmenities.includes(item.value)}
+            onChange={(checked) => toggleValue(setSelectedAmenities, item.value, checked)}
+          >
+            {item.label}
+          </CheckRow>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        className="btn btn--primary btn--block filter-apply"
+        onClick={() => setIsFilterOpen(false)}
+      >
+        Show results
+      </button>
+    </aside>
+  );
 }
 
 export default FilterSidebar;
