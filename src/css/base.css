@@ -114,6 +114,10 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* `clip` blocks sideways scrolling without creating a scroll container
+     (so position: sticky keeps working). `hidden` is the old-browser fallback. */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -128,6 +132,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color var(--dur) ease, color var(--dur) ease;
 }
 
@@ -139,6 +144,8 @@ body.no-scroll {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 #root > div {

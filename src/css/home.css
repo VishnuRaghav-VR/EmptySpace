@@ -183,6 +183,13 @@
 
 /* ---------- Why EmptySpace ---------- */
 
+/* Sideways reveal animations slide in from off-screen; clip them here too
+   so they never widen the page on mobile browsers. */
+.why-section {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
 .why-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);

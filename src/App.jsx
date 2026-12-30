@@ -14,6 +14,10 @@ import Login from "./Pages/Login";
 
 const THEME_KEY = "emptyspace:theme";
 
+/* When Vite is built with a base path (e.g. GitHub Pages "/EmptySpace/"), the
+   router has to strip that prefix so routes still match on the deployed site. */
+const ROUTER_BASENAME = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+
 function getInitialTheme() {
   try {
     const stored = localStorage.getItem(THEME_KEY);
@@ -47,7 +51,7 @@ function App() {
   }, [darkMode]);
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={ROUTER_BASENAME}>
       <ScrollToTop />
       <div className={darkMode ? "app dark" : "app"}>
         <ScrollProgress />
